@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Study Shelf</title>
+<meta name="description" content="Your study planner and reading companion in one place." />
+
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#19221d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Study Shelf" />
+
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#19221d;
+    --bg-card:#212c25;
+    --bg-card-hover:#26332b;
+    --line:rgba(238,227,200,0.12);
+    --line-strong:rgba(238,227,200,0.22);
+    --ink:#eee3c8;
+    --ink-muted:#a9b3a4;
+    --gold:#d9a656;
+    --terra:#c1694f;
+    --sage:#7a8f78;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(217,166,86,0.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(193,105,79,0.08), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Inter",-apple-system,system-ui,sans-serif;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--gold);color:#19221d;}
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px clamp(20px,5vw,48px) 0;
+  }
+  .logo{
+    font-family:"Fraunces",serif;
+    font-size:19px;
+    letter-spacing:0.06em;
+    font-weight:400;
+  }
+  .logo b{font-weight:600;color:var(--gold);}
+  #install-btn{
+    font-family:"Inter",sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    background:transparent;
+    border:1px solid var(--line-strong);
+    padding:8px 16px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  #install-btn:hover{border-color:var(--gold);background:rgba(217,166,86,0.08);}
+  #install-btn[hidden]{display:none;}
+
+  main{
+    flex:1;
+    width:100%;
+    max-width:640px;
+    margin:0 auto;
+    padding:clamp(28px,7vh,64px) clamp(20px,5vw,48px) 24px;
+  }
+  .eyebrow-top{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:500;
+    font-size:clamp(30px,6vw,44px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 14px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .subhead{
+    font-size:15.5px;
+    color:var(--ink-muted);
+    line-height:1.6;
+    margin:0 0 40px;
+    max-width:38ch;
+  }
+
+  .cards{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .card{
+    display:block;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px clamp(20px,4vw,28px);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{
+    background:var(--bg-card-hover);
+    border-color:var(--line-strong);
+    transform:translateY(-1px);
+  }
+  .card-top{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:10px;
+  }
+  .num{
+    font-family:"Fraunces",serif;
+    font-size:13px;
+    color:var(--terra);
+    letter-spacing:0.04em;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+  .card h2{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 8px;
+  }
+  .card p{
+    font-size:14.5px;
+    color:var(--ink-muted);
+    line-height:1.55;
+    margin:0 0 16px;
+    max-width:42ch;
+  }
+  .open-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--gold);
+    border-bottom:1px solid transparent;
+  }
+  .card:hover .open-link{border-bottom-color:var(--gold);}
+  .open-link .arrow{
+    transition:transform .2s ease;
+  }
+  .card:hover .open-link .arrow{transform:translate(2px,-2px);}
+
+  footer{
+    padding:18px clamp(20px,5vw,48px) 28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:12.5px;
+    color:var(--ink-muted);
+  }
+  .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--sage);
+    box-shadow:0 0 0 3px rgba(122,143,120,0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, #install-btn, .open-link .arrow{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">STUDY<b>Shelf</b></div>
+  <button id="install-btn" hidden>Install</button>
+</header>
+
+<main>
+  <p class="eyebrow-top">Your learning desk</p>
+  <h1>Plan the work.<br /><em>Keep the ideas.</em></h1>
+  <p class="subhead">Two focused tools, one icon on your home screen.</p>
+
+  <div class="cards">
+    <a class="card" href="https://agent-6a5b98ffeadc63883b09d--mellow-fudge-d37897.netlify.app/" target="_blank" rel="noopener">
+      <div class="card-top">
+        <span class="num">01</span>
+        <span class="eyebrow">Study planner</span>
+      </div>
+      <h2>The Journey</h2>
+      <p>Curriculum, weekly plans, focus sessions, and exam prep.</p>
+      <span class="open-link">Open <span class="arrow">↗</span></span>
+    </a>
+
+    <a class="card" href="https://agent-6a5bad5b0de448--inquisitive-meerkat-d3a883.netlify.app/" target="_blank" rel="noopener">
+      <div class="card-top">
+        <span class="num">02</span>
+        <span class="eyebrow">Reading companion</span>
+      </div>
+      <h2>Marginalia</h2>
+      <p>Chapter-by-chapter summaries and a personal book shelf.</p>
+      <span class="open-link">Open <span class="arrow">↗</span></span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <span class="dot"></span>
+  <span id="status-text">All tools ready · Add to phone</span>
+</footer>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./service-worker.js").catch(function (err) {
+        console.error("SW registration failed:", err);
+      });
+    });
+  }
+
+  // Native install prompt (Android/Chrome). On iOS Safari there is no
+  // programmatic prompt, so the button stays hidden there and the footer
+  // text already guides people to "Add to phone" via the share sheet.
+  var deferredPrompt = null;
+  var installBtn = document.getElementById("install-btn");
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener("click", function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(function () {
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+  });
+
+  window.addEventListener("appinstalled", function () {
+    installBtn.hidden = true;
+  });
+</script>
+
+</body>
+</html>
